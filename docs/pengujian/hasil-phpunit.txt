@@ -1,0 +1,60 @@
+
+   PASS  Tests\Feature\AuthTest
+  ✓ anggota dapat registrasi dan mendapat token                                                                  2.99s  
+  ✓ registrasi gagal bila data tidak valid atau email terdaftar                                                  0.18s  
+  ✓ login berhasil untuk admin dan user                                                                          0.16s  
+  ✓ login gagal bila password salah atau akun nonaktif                                                           0.11s  
+  ✓ logout menghapus token dan endpoint terlindungi menolak tanpa token                                          0.11s  
+
+   PASS  Tests\Feature\BookTest
+  ✓ daftar buku dipaginasi dan bisa dicari                                                                       0.21s  
+  ✓ filter kategori ketersediaan dan tahun                                                                       0.13s  
+  ✓ detail buku dan buku nonaktif tersembunyi untuk user                                                         0.11s  
+  ✓ admin dapat menambah buku beserta upload gambar sampul                                                       0.20s  
+  ✓ validasi tambah buku                                                                                         0.11s  
+  ✓ admin ubah stok dengan memperhitungkan buku yang dipinjam                                                    0.21s  
+  ✓ admin upload ulang sampul menggantikan file lama                                                             0.15s  
+  ✓ buku yang sedang dipinjam tidak dapat dihapus dan hapus memakai soft delete                                  0.20s  
+  ✓ user biasa tidak boleh menambah atau menghapus buku                                                          0.07s  
+
+   PASS  Tests\Feature\CategoryTest
+  ✓ semua role dapat melihat daftar kategori beserta jumlah buku                                                 0.12s  
+  ✓ admin dapat tambah ubah hapus kategori                                                                       0.10s  
+  ✓ kategori yang masih punya buku tidak dapat dihapus                                                           0.09s  
+  ✓ user biasa tidak boleh mengelola kategori                                                                    0.08s  
+  ✓ kategori tidak ditemukan dibalas 404 json                                                                    0.08s  
+
+   PASS  Tests\Feature\DailyCheckTest
+  ✓ perintah harian menandai terlambat membatalkan yang tidak diambil dan mengirim pengingat                     0.35s  
+
+   PASS  Tests\Feature\LoanTest
+  ✓ anggota mengajukan peminjaman dan admin mendapat notifikasi                                                  0.14s  
+  ✓ pengajuan maksimal tiga buku dan kuota aktif                                                                 0.18s  
+  ✓ pengajuan ditolak bila stok habis atau buku sudah dipinjam                                                   0.15s  
+  ✓ pengajuan diblokir bila ada denda belum dibayar                                                              0.11s  
+  ✓ admin tidak bisa mengajukan dan user tidak bisa menyetujui                                                   0.12s  
+  ✓ user hanya melihat transaksi miliknya                                                                        0.19s  
+  ✓ anggota dapat membatalkan pengajuan pending saja                                                             0.18s  
+  ✓ admin menyetujui pengajuan stok berkurang dan anggota dinotifikasi                                           0.17s  
+  ✓ admin menolak pengajuan wajib alasan                                                                         0.13s  
+  ✓ konfirmasi pengambilan menetapkan jatuh tempo tujuh hari                                                     0.16s  
+  ✓ pengembalian tepat waktu tanpa denda dan stok kembali                                                        0.18s  
+  ✓ pengembalian terlambat dan rusak menghitung denda lalu denda dibayar                                         0.24s  
+  ✓ buku hilang mengurangi stok total                                                                            0.19s  
+  ✓ admin melihat semua transaksi dengan filter status dan pencarian                                             0.25s  
+
+   PASS  Tests\Feature\NotificationHistoryTest
+  ✓ notifikasi milik sendiri jumlah belum dibaca dan tandai dibaca                                               0.22s  
+  ✓ riwayat hanya berisi transaksi selesai milik sendiri                                                         0.38s  
+
+   PASS  Tests\Feature\ProfileDashboardTest
+  ✓ melihat dan mengubah profil                                                                                  0.12s  
+  ✓ upload foto profil                                                                                           0.10s  
+  ✓ ganti password                                                                                               0.12s  
+  ✓ dashboard anggota                                                                                            0.19s  
+  ✓ dashboard admin                                                                                              0.18s  
+  ✓ admin mengelola status akun anggota                                                                          0.11s  
+
+  Tests:    42 passed (235 assertions)
+  Duration: 10.51s
+
