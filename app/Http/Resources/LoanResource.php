@@ -43,7 +43,7 @@ class LoanResource extends JsonResource
                     'code' => $d->item->code,
                     'title' => $d->item->title,
                     'author' => $d->item->author,
-                    'cover_url' => $d->item->cover_image ? \Illuminate\Support\Facades\Storage::disk('public')->url($d->item->cover_image) : null,
+                    'cover_url' => $d->item->cover_image ? asset('storage/'.$d->item->cover_image) : null,
                 ] : null,
             ])),
             'created_at' => $this->created_at?->toIso8601String(),

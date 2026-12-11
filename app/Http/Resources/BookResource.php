@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Representasi JSON untuk model Item (buku).
@@ -23,7 +22,9 @@ class BookResource extends JsonResource
             'publish_year' => $this->publish_year,
             'pages' => $this->pages,
             'description' => $this->description,
-            'cover_url' => $this->cover_image ? Storage::disk('public')->url($this->cover_image) : null,
+            // URL dibentuk dari host yang diminta klien (asset), bukan APP_URL, agar gambar
+            // tetap dapat dimuat dari HP/emulator yang mengakses server lewat IP lain.
+            'cover_url' => $this->cover_image ? asset('storage/'.$this->cover_image) : null,
             'stock' => $this->stock,
             'available_stock' => $this->available_stock,
             'is_available' => $this->is_active && $this->available_stock > 0,
